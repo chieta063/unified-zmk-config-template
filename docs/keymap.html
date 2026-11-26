@@ -51,6 +51,8 @@
   .num   { background: #fdf3e0; border-color: #ddbe85; }
 
   .gap { visibility: hidden; }
+  .trans { background: #f8f9fa; border-color: #d6dce2; }
+  .trans .main { color: #8a939d; font-weight: 400; }
 
   /* ---- tables / notes ---- */
   table { border-collapse: collapse; width: 100%; font-size: 8.5pt; }
@@ -80,7 +82,7 @@
 <div class="page">
   <h1>双掌 (sosho) キー配列<span class="sub">ZMK ファームウェア verB2</span></h1>
   <div class="meta">
-    44キー分割キーボード（左右各22キー）／ 文字配列: 大西配列 ／ エンコーダ 左右各1 ／ ポインティングデバイス: トラックパッド版・トラックボール版
+    44キー分割キーボード（左右各22キー）／ 文字配列: 大西配列 ／ レイヤー 0 は Cornix のレイヤー 3（Windows 用）、レイヤー 1・2 は Cornix のレイヤー 1・2 と同じ配列 ／ エンコーダ 左右各1 ／ ポインティングデバイス: トラックパッド版・トラックボール版
     &nbsp;·&nbsp; 出典: <code>config/sosho.keymap</code>
   </div>
 
@@ -92,40 +94,41 @@
     <span class="item"><span class="sw num"></span>数字 / 記号</span>
     <span class="item"><span class="sw sys"></span>システム / Bluetooth</span>
     <span class="item"><span class="sw none"></span>未割当 (none)</span>
+    <span class="item"><span class="sw trans"></span>▽ 下のレイヤーのキーが効く</span>
   </div>
 
   <div class="layer-block">
-    <h2>Default レイヤー<span class="note">大西配列 — ローマ字入力向けに最適化された文字配列</span></h2>
+    <h2>Default レイヤー<span class="note">大西配列 — Cornix のレイヤー 3（Windows 用）と同じ配列</span></h2>
     <div class="kb">
       <div class="half">
         <!-- row 0 -->
-        <div class="key lay small"><div class="pre">Hold: L1</div><div class="main">Esc</div></div>
+        <div class="key small"><div class="main">Esc</div></div>
         <div class="key"><div class="main">Q</div></div>
         <div class="key"><div class="main">L</div></div>
         <div class="key"><div class="main">U</div></div>
         <div class="key num"><div class="main">,</div></div>
         <div class="key num"><div class="main">.</div></div>
         <!-- row 1 -->
-        <div class="key lay small"><div class="pre">Hold: L2</div><div class="main">Tab</div></div>
+        <div class="key small"><div class="main">Tab</div></div>
         <div class="key"><div class="main">E</div></div>
-        <div class="key"><div class="main">I</div></div>
-        <div class="key"><div class="main">A</div></div>
-        <div class="key"><div class="main">O</div></div>
+        <div class="key mod small"><div class="pre">Hold: Win</div><div class="main">I</div></div>
+        <div class="key mod small"><div class="pre">Hold: Alt</div><div class="main">A</div></div>
+        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">O</div></div>
         <div class="key num"><div class="main">-</div></div>
         <!-- row 2 -->
-        <div class="key mod"><div class="main">Shift</div></div>
+        <div class="key none"><div class="main">—</div></div>
         <div class="key"><div class="main">Z</div></div>
         <div class="key"><div class="main">X</div></div>
         <div class="key"><div class="main">C</div></div>
         <div class="key"><div class="main">V</div></div>
-        <div class="key num"><div class="main">;</div></div>
+        <div class="key num"><div class="main">'</div></div>
         <!-- row 3 -->
-        <div class="key mod small"><div class="main">Option</div></div>
-        <div class="key mod"><div class="main">Ctrl</div></div>
-        <div class="key gap"></div>
-        <div class="key gap"></div>
         <div class="key mouse small"><div class="main">左<br>クリック</div></div>
         <div class="key mouse small"><div class="pre">Hold: L4</div><div class="main">右クリック</div></div>
+        <div class="key gap"></div>
+        <div class="key gap"></div>
+        <div class="key lay small"><div class="pre">Hold: L1</div><div class="main">Space</div></div>
+        <div class="key mod small"><div class="pre">Hold: ⇧</div><div class="main">BS</div></div>
       </div>
 
       <div class="half">
@@ -135,14 +138,14 @@
         <div class="key"><div class="main">R</div></div>
         <div class="key"><div class="main">Y</div></div>
         <div class="key"><div class="main">P</div></div>
-        <div class="key small"><div class="main">BS</div></div>
+        <div class="key num"><div class="main">`</div></div>
         <!-- row 1 -->
         <div class="key"><div class="main">K</div></div>
-        <div class="key"><div class="main">T</div></div>
-        <div class="key"><div class="main">N</div></div>
-        <div class="key"><div class="main">S</div></div>
+        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">T</div></div>
+        <div class="key mod small"><div class="pre">Hold: Alt</div><div class="main">N</div></div>
+        <div class="key mod small"><div class="pre">Hold: Win</div><div class="main">S</div></div>
         <div class="key"><div class="main">H</div></div>
-        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">=</div></div>
+        <div class="key num"><div class="main">\</div></div>
         <!-- row 2 -->
         <div class="key"><div class="main">G</div></div>
         <div class="key"><div class="main">D</div></div>
@@ -151,12 +154,12 @@
         <div class="key"><div class="main">B</div></div>
         <div class="key num"><div class="main">/</div></div>
         <!-- row 3 -->
-        <div class="key mod small"><div class="pre">Hold: ⌘</div><div class="main">Enter</div></div>
-        <div class="key mod small"><div class="pre">Hold: ⌥</div><div class="main">Space</div></div>
+        <div class="key mod small"><div class="pre">Hold: ⇧</div><div class="main">Enter</div></div>
+        <div class="key lay small"><div class="pre">Hold: L2</div><div class="main">Space</div></div>
         <div class="key gap"></div>
         <div class="key gap"></div>
-        <div class="key mod small"><div class="pre">Hold: ⇧</div><div class="main">`</div></div>
-        <div class="key lay small"><div class="pre">Hold: L3</div><div class="main">\</div></div>
+        <div class="key lay small"><div class="main">L3</div><div class="sup">押している間</div></div>
+        <div class="key num"><div class="main">;</div></div>
       </div>
     </div>
 
@@ -169,16 +172,13 @@
   <div class="section">
     <h3>Default レイヤーの特殊キー</h3>
     <table>
-      <tr><th>Esc / Tab</th><td>単押しで Esc・Tab、長押し中はレイヤー 1・2 が有効（<code>&amp;lt</code>）。レイヤー 1 は Lock キーで固定もできる</td></tr>
-      <tr><th>Enter / `</th><td>単押しで Enter・<code>`</code>、長押しで <strong>⌘</strong>・<strong>Shift</strong>（<code>mtq</code>、balanced / 200ms。<code>quick-tap-ms</code> により連打も効く）</td></tr>
-      <tr><th>Space</th><td>単押しで Space、長押しで <strong>Option</strong>（<code>mt_spc</code>、tap-preferred / 200ms。タイプ直後 150ms は必ず Space を出す）</td></tr>
-      <tr><th>Option（左右 2 箇所）</th><td>左小指の最下段と、Space の長押し。<code>⌘⌥</code> は ⌘ が右親指のため、左の Option を使う</td></tr>
-      <tr><th>Ctrl（左右 2 箇所）</th><td>左小指の最下段と、右小指中段の <code>=</code> 長押し。<code>Ctrl+P</code> は左、<code>Ctrl+E</code> <code>Ctrl+Z</code> は右を使う</td></tr>
-      <tr><th>Shift（左右 2 箇所）</th><td>左小指外側の下段と、右小指最下段の <code>`</code> 長押し。<code>Q</code> <code>E</code> <code>Z</code> は右 Shift、<code>P</code> <code>H</code> <code>B</code> は左 Shift を使う</td></tr>
-      <tr><th>BS・/ （右小指）</th><td>単独キーのため、押しっぱなしでキーリピートが効く</td></tr>
-      <tr><th>\</th><td>単押しで <code>\</code>、長押しでレイヤー 3（F キー / Bluetooth）。左手を使わずに入れる。<code>&gt;</code> はレイヤー 2 の左手中段内側へ移動</td></tr>
-      <tr><th>右クリック</th><td>単押しで右クリック、長押し（150 ms）でレイヤー 4（スクロール）。トラックパッドが縦横スクロールに変わる</td></tr>
-      <tr><th>, . - ;</th><td>大西配列では文字段の内側（人差し指）に配置される。<code>[</code> <code>]</code> <code>'</code> はレイヤー 1 の右手内側列へ移動</td></tr>
+      <tr><th>I A O / T N S</th><td>長押しで修飾キー（左は Win・Alt・Ctrl、右は Ctrl・Alt・Win。Cornix のレイヤー 3 と同じく、Mac 用のレイヤー 0 から Ctrl と Win を入れ替えたもの）。反対の手のキーか親指のキーを押したときだけ修飾キーになる（<code>hml</code> / <code>hmr</code>、balanced / 280ms。直前 150ms 以内に打鍵があれば単押し扱い）。同じ手の修飾キー同士は重ねて押せる</td></tr>
+      <tr><th>Space（左右）</th><td>単押しで Space、長押し中は左がレイヤー 1、右がレイヤー 2（<code>&amp;lt</code>）</td></tr>
+      <tr><th>BS / Enter</th><td>単押しで BS・Enter、長押しで <strong>Shift</strong>（<code>mtq</code>、balanced / 200ms。<code>quick-tap-ms</code> により、すぐ押し直して押しっぱなしにするとキーリピートが効く）</td></tr>
+      <tr><th>Ctrl+Space</th><td>Cornix の親指外側にあるキーは sosho に無い。<code>O</code> か <code>T</code> を長押ししたまま Space を押す</td></tr>
+      <tr><th>L3</th><td>右小指最下段の内側。押している間レイヤー 3（F キー / Bluetooth）</td></tr>
+      <tr><th>左クリック / 右クリック</th><td>左小指の最下段。右クリックは長押し（150 ms）でレイヤー 4（スクロール）。トラックパッドが縦横スクロールに変わる</td></tr>
+      <tr><th>Cornix との違い</th><td>sosho は親指が左右 2 個のため、Cornix の親指外側（Ctrl+Space）を置いていない。Cornix の TO(0)（Mac 用への切り替え）とエンコーダの押し込み（マクロ）も無い。クリックの 2 キーは sosho だけのもの</td></tr>
     </table>
   </div>
 </div>
@@ -186,150 +186,140 @@
 <!-- ============ PAGE 2 ============ -->
 <div class="page">
   <div class="layer-block">
-    <h2>レイヤー 1<span class="note">左手 Esc 長押し、または Lock キーで固定 — 右手テンキー / 左手 Excel 操作</span></h2>
+    <h2>レイヤー 1<span class="note">左親指の Space を長押し — 左手は記号、右手はテンキー</span></h2>
     <div class="kb">
       <div class="half">
-        <div class="key small"><div class="main">Esc</div><div class="sup">ロック中のみ</div></div>
-        <div class="key small"><div class="main">F2</div><div class="sup">セル編集</div></div>
-        <div class="key small"><div class="main">Tab</div></div>
-        <div class="key sys xsmall"><div class="main">⌘Z</div><div class="sup">元に戻す</div></div>
-        <div class="key small"><div class="main">BS</div><div class="sup">内容クリア</div></div>
         <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">&amp;</div></div>
+        <div class="key num"><div class="main">*</div></div>
+        <div class="key num"><div class="main">(</div></div>
+        <div class="key num"><div class="main">)</div></div>
 
         <div class="key none"><div class="main">—</div></div>
-        <div class="key"><div class="main">←</div></div>
-        <div class="key"><div class="main">↑</div></div>
-        <div class="key"><div class="main">↓</div></div>
-        <div class="key"><div class="main">→</div></div>
         <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">$</div></div>
+        <div class="key num"><div class="main">%</div></div>
+        <div class="key num"><div class="main">^</div></div>
+        <div class="key num"><div class="main">_</div></div>
 
         <div class="key none"><div class="main">—</div></div>
-        <div class="key sys xsmall"><div class="main">⌘1</div><div class="sup">セルの書式</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⇧=</div><div class="sup">セル挿入</div></div>
-        <div class="key sys xsmall"><div class="main">⌘-</div><div class="sup">セル削除</div></div>
-        <div class="key sys xsmall"><div class="main">⌘⇧F</div><div class="sup">フィルタ</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">!</div></div>
+        <div class="key num"><div class="main">@</div></div>
+        <div class="key num"><div class="main">#</div></div>
         <div class="key none"><div class="main">—</div></div>
 
         <div class="key none"><div class="main">—</div></div>
         <div class="key none"><div class="main">—</div></div>
         <div class="key gap"></div>
         <div class="key gap"></div>
-        <div class="key mod"><div class="main">Shift</div></div>
-        <div class="key small"><div class="main">Enter</div></div>
+        <div class="key lay small"><div class="main">L1</div><div class="sup">押している間</div></div>
+        <div class="key trans small"><div class="main">▽</div><div class="sup">BS / ⇧</div></div>
       </div>
       <div class="half">
-        <div class="key"><div class="main">[</div></div>
+        <div class="key trans small"><div class="main">▽</div><div class="sup">F</div></div>
         <div class="key num"><div class="main">7</div></div>
         <div class="key num"><div class="main">8</div></div>
         <div class="key num"><div class="main">9</div></div>
-        <div class="key small"><div class="main">Del</div></div>
-        <div class="key small"><div class="main">BS</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
 
-        <div class="key"><div class="main">]</div></div>
+        <div class="key num"><div class="main">0</div></div>
         <div class="key num"><div class="main">4</div></div>
         <div class="key num"><div class="main">5</div></div>
         <div class="key num"><div class="main">6</div></div>
-        <div class="key num"><div class="main">+</div></div>
+        <div class="key mod small"><div class="pre">Hold: ⇧</div><div class="main">=</div></div>
         <div class="key num"><div class="main">*</div></div>
 
-        <div class="key"><div class="main">&#39;</div></div>
+        <div class="key num"><div class="main">.</div></div>
         <div class="key num"><div class="main">1</div></div>
         <div class="key num"><div class="main">2</div></div>
         <div class="key num"><div class="main">3</div></div>
         <div class="key num"><div class="main">&#8722;</div></div>
         <div class="key num"><div class="main">/</div></div>
 
-        <div class="key mod small"><div class="pre">Hold: ⌘</div><div class="main">.</div></div>
-        <div class="key num"><div class="main">0</div></div>
+        <div class="key mod small"><div class="pre">Hold: ⇧</div><div class="main">Enter</div></div>
+        <div class="key small"><div class="main">Space</div></div>
         <div class="key gap"></div>
         <div class="key gap"></div>
-        <div class="key num"><div class="main">~</div></div>
-        <div class="key lay xsmall"><div class="main">Lock</div><div class="sup">レイヤー1固定</div></div>
+        <div class="key num"><div class="main">:</div></div>
+        <div class="key none"><div class="main">—</div></div>
       </div>
     </div>
     <p style="margin:1mm 0 0; font-size:8.5pt; color:#5b6572;">
-      右手はテンキー相当の数字配列。左手は Excel 操作に割り当て、左親指の Shift と、右親指の ⌘（単押しは <code>.</code>）を方向キーと組み合わせる
-      （<code>⌘+方向</code> でデータ端へジャンプ、<code>⇧+方向</code> で選択拡張、<code>⌘⇧+方向</code> で端まで選択）。
-      Shift と ⌘ を左右の親指に分けてあるのは、同じ親指では 2 つのキーを同時に押せないため。
-      長時間の表操作では、Esc を長押ししたまま右小指最下段の Lock（<code>&amp;tog 1</code>）を押すとレイヤー 1 が固定され、両手が自由になる。もう一度 Lock を押すと解除。
-      左手のキーは小指列から人差し指列（ホームポジション）に並べてあるため、Lock で固定してから使う。Esc を長押ししている間は左小指が塞がり、小指列のキーは押せない。
-      固定中は左小指が空くため、Esc の位置にセル編集キャンセル用の Esc を置いてある（固定中のみ有効）。文字を入力するときは Lock を解除する。
+      Cornix のレイヤー 1 と同じ配列。左手は Shift が必要な記号、右手はテンキー相当の数字配列。
+      Cornix では <code>:</code> が右手最下段の薬指の位置にあるが、sosho にはその位置のキーが無いため、1 つ外側（小指の内側）に置いている。
       エンコーダは Default レイヤーの設定を引き継ぐ。
     </p>
   </div>
 
   <div class="layer-block">
-    <h2>レイヤー 2<span class="note">左手 Tab 長押し、または Lock キーで固定 — エディタのカーソル操作 / 記号 / Magnet</span></h2>
+    <h2>レイヤー 2<span class="note">右親指の Space を長押し — 括弧 / 方向キー</span></h2>
     <div class="kb">
       <div class="half">
-        <div class="key small"><div class="main">Esc</div><div class="sup">ロック中のみ</div></div>
-        <div class="key mod xsmall"><div class="main">⌘ + ←</div><div class="sup">行頭</div></div>
-        <div class="key mod xsmall"><div class="main">⌘ + ↑</div><div class="sup">文書先頭</div></div>
-        <div class="key mod xsmall"><div class="main">⌘ + ↓</div><div class="sup">文書末尾</div></div>
-        <div class="key mod xsmall"><div class="main">⌘ + →</div><div class="sup">行末</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">[</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">]</div></div>
+        <div class="key none"><div class="main">—</div></div>
+
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">{</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">}</div></div>
+        <div class="key none"><div class="main">—</div></div>
+
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">(</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key num"><div class="main">)</div></div>
+        <div class="key none"><div class="main">—</div></div>
+
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key gap"></div>
+        <div class="key gap"></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key trans small"><div class="main">▽</div><div class="sup">BS / ⇧</div></div>
+      </div>
+      <div class="half">
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key small"><div class="main">Esc</div></div>
+        <div class="key"><div class="main">↑</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
         <div class="key none"><div class="main">—</div></div>
 
         <div class="key none"><div class="main">—</div></div>
         <div class="key"><div class="main">←</div></div>
-        <div class="key"><div class="main">↑</div></div>
         <div class="key"><div class="main">↓</div></div>
         <div class="key"><div class="main">→</div></div>
-        <div class="key num"><div class="main">&gt;</div></div>
-
         <div class="key none"><div class="main">—</div></div>
-        <div class="key num"><div class="main">{</div></div>
-        <div class="key num"><div class="main">}</div></div>
-        <div class="key num"><div class="main">"</div></div>
-        <div class="key num"><div class="main">:</div></div>
-        <div class="key num"><div class="main">&lt;</div></div>
+        <div class="key none"><div class="main">—</div></div>
 
         <div class="key none"><div class="main">—</div></div>
         <div class="key none"><div class="main">—</div></div>
-        <div class="key gap"></div>
-        <div class="key gap"></div>
-        <div class="key sys xsmall"><div class="main">⌃←</div><div class="sup">デスクトップ左</div></div>
-        <div class="key mod"><div class="main">Shift</div></div>
-      </div>
-      <div class="half">
-        <div class="key num"><div class="main">&amp;</div></div>
-        <div class="key num"><div class="main">*</div></div>
-        <div class="key num"><div class="main">(</div></div>
-        <div class="key num"><div class="main">)</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥D</div><div class="sup">左 1/3</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥E</div><div class="sup">左 2/3</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
 
-        <div class="key num"><div class="main">$</div></div>
-        <div class="key num"><div class="main">%</div></div>
-        <div class="key num"><div class="main">^</div></div>
-        <div class="key num"><div class="main">_</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥F</div><div class="sup">中央 1/3</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥R</div><div class="sup">中央 2/3</div></div>
-
-        <div class="key num"><div class="main">!</div></div>
-        <div class="key num"><div class="main">@</div></div>
-        <div class="key num"><div class="main">#</div></div>
-        <div class="key num"><div class="main">|</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥G</div><div class="sup">右 1/3</div></div>
-        <div class="key sys xsmall"><div class="main">⌃⌥T</div><div class="sup">右 2/3</div></div>
-
-        <div class="key mod"><div class="main">⌥</div></div>
-        <div class="key sys xsmall"><div class="main">⌃→</div><div class="sup">デスクトップ右</div></div>
+        <div class="key trans small"><div class="main">▽</div><div class="sup">Enter / ⇧</div></div>
+        <div class="key lay small"><div class="main">L2</div><div class="sup">押している間</div></div>
         <div class="key gap"></div>
         <div class="key gap"></div>
-        <div class="key sys xsmall"><div class="main">Mission<br>Control</div></div>
-        <div class="key lay xsmall"><div class="main">Lock</div><div class="sup">レイヤー2固定</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
       </div>
     </div>
-    <table style="margin-top:2mm;">
-      <tr><th>エンコーダ（左）</th><td>回転で音量 下 / 上 ― このレイヤーだけ横スクロールから切り替わる</td></tr>
-      <tr><th>エンコーダ（右）</th><td>回転で縦スクロール（下 / 上）</td></tr>
-    </table>
     <p style="margin:1.5mm 0 0; font-size:8.5pt; color:#5b6572;">
-      左手中段が方向キー、その上段が行頭・行末・文書先頭・文書末尾。左親指の Shift と右親指の ⌥ を併用して
-      <code>⇧+方向</code>（選択拡張）、<code>⌥+方向</code>（単語単位の移動）、<code>⇧⌥+方向</code>（単語単位の選択）、
-      <code>⇧+⌘←</code>（行頭まで選択）を作る。左手下段には Shift が必要な記号のうち、他のレイヤーに無い 5 つ（<code>{</code> <code>}</code> <code>"</code> <code>:</code> <code>&lt;</code>）を置き、中段の内側に <code>&gt;</code> を置く。
-      右手は内側 4 列が記号、小指 2 列が Magnet のウィンドウ分割（左列が 1/3、右列が 2/3、行が 左・中央・右）。デスクトップの左右切替は左右の親指に分けてある。Shift と ⌥ を同じ親指に置くと <code>⇧⌥+方向</code> が押せなくなるため。右小指下段は Mission Control と Lock（<code>&amp;tog 2</code>）。左手のキーは小指列から人差し指列（ホームポジション）に並べてあるため、Lock で固定してから使う。Tab を長押ししている間は左小指が塞がり、小指列のキーは押せない。長い選択やログの読み飛ばしでは、Tab を長押ししたまま Lock を押すとレイヤー 2 が固定され、左小指を押さえ続けずに済む。もう一度 Lock で解除。固定中は Esc の位置で Esc が出る（<code>&amp;kp ESC</code>）。
-      <code>⌘C</code> <code>⌘V</code> <code>⌘R</code> は Default レイヤーの ⌘（Enter 長押し）と文字キーで押せるため、このレイヤーからは外した。
+      Cornix のレイヤー 2 と同じ配列。左手の人差し指と中指の列に括弧、右手に方向キーと Esc を置く。
+      方向キーは右手で押すため、Shift は左親指の BS 長押しを使う。
+      エンコーダは Default レイヤーの設定を引き継ぐ。
     </p>
   </div>
 </div>
@@ -337,44 +327,44 @@
 <!-- ============ PAGE 3 ============ -->
 <div class="page">
   <div class="layer-block">
-    <h2>レイヤー 3<span class="note">右小指の <code>\</code> 長押しで有効 — ファンクションキー / Bluetooth / ファームウェア</span></h2>
+    <h2>レイヤー 3<span class="note">右小指最下段の L3 を押している間 — ファンクションキー / Bluetooth / ファームウェア</span></h2>
     <div class="kb">
       <div class="half">
-        <div class="key none"><div class="main">—</div></div>
-        <div class="key sys xsmall"><div class="main">Boot<br>loader</div></div>
         <div class="key"><div class="main">F1</div></div>
         <div class="key"><div class="main">F2</div></div>
         <div class="key"><div class="main">F3</div></div>
         <div class="key"><div class="main">F4</div></div>
-
-        <div class="key none"><div class="main">—</div></div>
-        <div class="key none"><div class="main">—</div></div>
         <div class="key"><div class="main">F5</div></div>
         <div class="key"><div class="main">F6</div></div>
-        <div class="key"><div class="main">F7</div></div>
-        <div class="key"><div class="main">F8</div></div>
 
+        <div class="key sys small"><div class="main">BT 0</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key sys xsmall"><div class="main">BT<br>クリア</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+
+        <div class="key sys small"><div class="main">BT 1</div></div>
         <div class="key none"><div class="main">—</div></div>
         <div class="key sys xsmall"><div class="main">Sys<br>Reset</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key sys xsmall"><div class="main">Boot<br>loader</div></div>
+
+        <div class="key sys small"><div class="main">BT 2</div></div>
+        <div class="key none"><div class="main">—</div></div>
+        <div class="key gap"></div>
+        <div class="key gap"></div>
+        <div class="key sys xsmall"><div class="main">BT<br>前へ</div></div>
+        <div class="key sys xsmall"><div class="main">⌘⇧4</div><div class="sup">スクショ</div></div>
+      </div>
+      <div class="half">
+        <div class="key"><div class="main">F7</div></div>
+        <div class="key"><div class="main">F8</div></div>
         <div class="key"><div class="main">F9</div></div>
         <div class="key"><div class="main">F10</div></div>
         <div class="key"><div class="main">F11</div></div>
         <div class="key"><div class="main">F12</div></div>
-
-        <div class="key none"><div class="main">—</div></div>
-        <div class="key none"><div class="main">—</div></div>
-        <div class="key gap"></div>
-        <div class="key gap"></div>
-        <div class="key sys xsmall"><div class="main">⌘⇧4</div><div class="sup">スクショ</div></div>
-        <div class="key none"><div class="main">—</div></div>
-      </div>
-      <div class="half">
-        <div class="key sys small"><div class="main">BT 0</div></div>
-        <div class="key sys small"><div class="main">BT 1</div></div>
-        <div class="key sys small"><div class="main">BT 2</div></div>
-        <div class="key sys xsmall"><div class="main">BT<br>次へ</div></div>
-        <div class="key none"><div class="main">—</div></div>
-        <div class="key none"><div class="main">—</div></div>
 
         <div class="key none"><div class="main">—</div></div>
         <div class="key none"><div class="main">—</div></div>
@@ -391,30 +381,32 @@
         <div class="key none"><div class="main">—</div></div>
 
         <div class="key none"><div class="main">—</div></div>
-        <div class="key none"><div class="main">—</div></div>
+        <div class="key sys xsmall"><div class="main">BT<br>次へ</div></div>
         <div class="key gap"></div>
         <div class="key gap"></div>
+        <div class="key lay small"><div class="main">L3</div><div class="sup">押している間</div></div>
         <div class="key none"><div class="main">—</div></div>
-        <div class="key lay small"><div class="main">L3</div></div>
       </div>
     </div>
     <table style="margin-top:2mm;">
-      <tr><th>入り方</th><td>右小指最下段の <code>\</code> を長押し（<code>&amp;lt 3</code>）。単押しなら <code>\</code> が出る</td></tr>
-      <tr><th>BT 0〜2 / 次へ</th><td>Bluetooth プロファイルの直接選択と、次のプロファイルへの切り替え</td></tr>
-      <tr><th>BT クリア</th><td>現在のプロファイルのペアリング情報を消去</td></tr>
+      <tr><th>入り方</th><td>右小指最下段の内側の L3 を押している間（<code>&amp;mo 3</code>）</td></tr>
+      <tr><th>F1〜F12</th><td>Cornix のレイヤー 6 と同じく上段に並べる。F11・F12 は右小指の列のため、L3 を右小指で押している間は押しにくい</td></tr>
+      <tr><th>BT 0〜2</th><td>Bluetooth プロファイルの直接選択。Cornix のレイヤー 6 と同じく左小指の列に置く</td></tr>
+      <tr><th>BT 前へ / 次へ</th><td>前後のプロファイルへの切り替え。Cornix のレイヤー 6 と同じく左右の親指（Space の位置）に置く</td></tr>
+      <tr><th>BT クリア</th><td>現在のプロファイルのペアリング情報を消去。Cornix ではエンコーダの押し込みだが、sosho には押し込みが無いため、中段の F3 の下と F10 の下の 2 か所に置く</td></tr>
+      <tr><th>⌘⇧4</th><td>スクリーンショット。BT 前へ を左親指の Space の位置に置いたため、左親指の内側（BS の位置）に置く</td></tr>
       <tr><th>Bootloader / Sys Reset</th><td>左右それぞれに配置。ZMK のリセットは<strong>押した側の半身だけ</strong>に効くため、左手を書き込むときは左のキー、右手（Central）は右のキーを使う</td></tr>
-      <tr><th>置き場所</th><td>誤爆を避けるため、修飾キーではなく文字キーの位置（<code>Q</code> <code>Z</code> <code>G</code> <code>J</code>）に置いている</td></tr>
-      <tr><th>右小指の 2 列が空き</th><td>入り口の <code>\</code> と同じ指になるため、右小指の列にはキーを置いていない</td></tr>
+      <tr><th>置き場所</th><td>誤爆を避けるため、修飾キーではなく文字キーの位置（<code>'</code> <code>X</code> <code>G</code> <code>J</code>）に置いている。左の Bootloader は ⌘⇧4 の真上</td></tr>
     </table>
   </div>
 
   <div class="section">
-    <h2>レイヤー 4<span class="note">右クリック（左親指）長押しで有効 — スクロール</span></h2>
+    <h2>レイヤー 4<span class="note">右クリック（左小指の最下段）長押しで有効 — スクロール</span></h2>
     <p style="margin:0; font-size:8.5pt;">
       押している間、トラックパッドの動きが縦横スクロールに変わる（<code>zip_xy_to_scroll_mapper</code>、感度 1/16）。
-      キーはすべて Default レイヤーを透過するため、⌘（Enter 長押し）を足したズーム、
-      Shift（<code>`</code> 長押し）を足した横スクロールもそのまま使える。
-      左親指で押しながら、右手でトラックパッドを操作する。
+      キーはすべて Default レイヤーを透過するため、Ctrl（<code>O</code> 長押し）を足したズーム、
+      Shift（BS 長押し）を足した横スクロールもそのまま使える。
+      左小指で押しながら、右手でトラックパッドを操作する。
     </p>
   </div>
 
@@ -426,8 +418,9 @@
           <tr><th>スクロール量</th><td>150（既定値と同じ）</td></tr>
           <tr><th>スクロール加速</th><td>なし（最大速度まで 0ms、加速指数 0）</td></tr>
           <tr><th>Mod-Tap</th><td>直前 150ms 以内に打鍵があれば単押し扱い</td></tr>
-          <tr><th>Enter / ⌘、` / ⇧</th><td>balanced、判定 200ms、quick-tap 200ms（<code>mtq</code>）</td></tr>
-          <tr><th>Space / Option</th><td>tap-preferred、判定 200ms、prior-idle 150ms</td></tr>
+          <tr><th>I A O / T N S</th><td>balanced、判定 280ms、quick-tap 175ms、prior-idle 150ms。反対の手か親指のキーで修飾キーに確定（<code>hml</code> / <code>hmr</code>）</td></tr>
+          <tr><th>BS / ⇧、Enter / ⇧</th><td>balanced、判定 200ms、quick-tap 200ms（<code>mtq</code>）</td></tr>
+          <tr><th>Space / L1・L2</th><td>tap-preferred、判定 200ms（<code>&amp;lt</code> の既定値）</td></tr>
         </table>
       </div>
       <div>
