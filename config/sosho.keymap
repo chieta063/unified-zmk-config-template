@@ -31,23 +31,28 @@
             bindings = <&kp>, <&kp>;
         };
 
-        mt_spc: mt_spc {
+        hml: hml {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
             require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 38 39 40 41 42 43>;
+            hold-trigger-on-release;
         };
 
-        mt_num: mt_num {
+        hmr: hmr {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
+            flavor = "balanced";
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
             bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41>;
+            hold-trigger-on-release;
         };
 
         lt_mkp: lt_mkp {
@@ -76,10 +81,10 @@ keymap {
 
     default_layer {
         bindings = <
-            &lt 1 ESC  &kp Q   &kp L  &kp U     &kp COMMA &kp DOT    &kp F      &kp W      &kp R      &kp Y    &kp P     &kp BSPC
-            &lt 2 TAB  &kp E   &kp I  &kp A     &kp O     &kp MINUS  &kp K      &kp T      &kp N      &kp S    &kp H     &mt LCTRL EQUAL
-            &kp LSHFT  &kp Z   &kp X  &kp C     &kp V     &kp SEMI   &kp G      &kp D      &kp M      &kp J    &kp B     &kp SLASH
-            &kp LALT           &kp LCTRL  &mkp LCLK       &lt_mkp 4 RCLK      &mtq LGUI ENTER  &mt_spc LALT SPACE  &mtq RSHFT GRAVE  &lt 3 BSLH
+            &kp ESC    &kp Q  &kp L          &kp U          &kp COMMA      &kp DOT      &kp F  &kp W          &kp R          &kp Y           &kp P  &kp GRAVE
+            &kp TAB    &kp E  &hml LCTRL I   &hml LALT A    &hml LGUI O    &kp MINUS    &kp K  &hmr RGUI T    &hmr RALT N    &hmr RCTRL S    &kp H  &kp BSLH
+            &none      &kp Z  &kp X          &kp C          &kp V          &kp SQT      &kp G  &kp D          &kp M          &kp J           &kp B  &kp SLASH
+            &mkp LCLK  &lt_mkp 4 RCLK                       &lt 1 SPACE    &mtq LSHFT BSPC    &mtq RSHFT ENTER  &lt 2 SPACE                   &mo 3  &kp SEMI
         >;
 		//&ec_ms_lとrは、上のビヘイビアで作ったもの。
         sensor-bindings = <&ec_ms_l SCRL_LEFT SCRL_RIGHT &ec_ms_r SCRL_DOWN SCRL_UP>;
@@ -87,31 +92,28 @@ keymap {
 	
     layer_1 {
         bindings = <
-            &kp ESC  &kp F2      &kp TAB            &kp LG(Z)      &kp BSPC       &none  &kp LBKT &kp N7  &kp N8  &kp N9  &kp DEL    &kp BSPC
-            &none    &kp LEFT    &kp UP             &kp DOWN       &kp RIGHT      &none  &kp RBKT &kp N4  &kp N5  &kp N6  &kp PLUS   &kp ASTRK
-            &none    &kp LG(N1)  &kp LC(LS(EQUAL))  &kp LG(MINUS)  &kp LG(LS(F))  &none  &kp SQT  &kp N1  &kp N2  &kp N3  &kp MINUS  &kp SLASH
-            &none  &none                                 &kp LSHFT      &kp ENTER        &mt_num LGUI DOT  &kp N0       &kp TILDE  &tog 1
+            &none  &none  &kp AMPS  &kp ASTRK  &kp LPAR   &kp RPAR     &trans   &kp N7  &kp N8  &kp N9  &none            &none
+            &none  &none  &kp DLLR  &kp PRCNT  &kp CARET  &kp UNDER    &kp N0   &kp N4  &kp N5  &kp N6  &mt RSHFT EQUAL  &kp ASTRK
+            &none  &none  &kp EXCL  &kp AT     &kp HASH   &none        &kp DOT  &kp N1  &kp N2  &kp N3  &kp MINUS        &kp SLASH
+            &none  &none                       &trans     &trans       &mtq RSHFT ENTER  &kp SPACE      &kp COLON        &none
         >;
     };
 
     layer_2 {
         bindings = <
-            &kp ESC  &kp LG(LEFT)  &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)  &none             &kp AMPS  &kp ASTRK  &kp LPAR   &kp RPAR   &kp LC(LA(D))  &kp LC(LA(E))
-            &none    &kp LEFT      &kp UP      &kp DOWN      &kp RIGHT      &kp GREATER_THAN  &kp DLLR  &kp PRCNT  &kp CARET  &kp UNDER  &kp LC(LA(F))  &kp LC(LA(R))
-            &none    &kp LBRC      &kp RBRC    &kp DQT       &kp COLON      &kp LESS_THAN     &kp EXCL  &kp AT     &kp HASH   &kp PIPE   &kp LC(LA(G))  &kp LC(LA(T))
-            &none  &none                &kp LC(LEFT)  &kp LSHFT   &kp LALT          &kp LC(RIGHT)                              &kp C_AC_DESKTOP_SHOW_ALL_WINDOWS  &tog 2
+            &none  &none  &kp LBKT  &none  &kp RBKT  &none    &none  &kp ESC   &kp UP    &none      &none  &none
+            &none  &none  &kp LBRC  &none  &kp RBRC  &none    &none  &kp LEFT  &kp DOWN  &kp RIGHT  &none  &none
+            &none  &none  &kp LPAR  &none  &kp RPAR  &none    &none  &none     &none     &none      &none  &none
+            &none  &none                   &none     &trans   &trans  &trans                         &none  &none
         >;
-		//レイヤー2のときだけ、左手のエンコーダを回すとボリュームの上下ができるようになっています。
-		sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &ec_ms_r SCRL_DOWN SCRL_UP>;
-
     };
 
     fn_layer {
         bindings = <
-            &none  &bootloader  &kp F1  &kp F2   &kp F3   &kp F4   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_NXT  &none  &none
-            &none  &none  &kp F5  &kp F6   &kp F7   &kp F8   &none         &none         &none         &bt BT_CLR  &none  &none
-            &none  &sys_reset  &kp F9  &kp F10  &kp F11  &kp F12  &bootloader   &none         &none         &sys_reset  &none  &none
-            &none  &none                   &kp LG(LS(N4))  &none  &none    &none                                   &none  &none
+            &none         &bootloader  &kp F1  &kp F2   &kp F3   &kp F4    &none        &none  &none  &none       &none   &none
+            &bt BT_SEL 0  &none        &kp F5  &kp F6   &kp F7   &kp F8    &none        &none  &none  &bt BT_CLR  &none   &none
+            &bt BT_SEL 1  &sys_reset   &kp F9  &kp F10  &kp F11  &kp F12   &bootloader  &none  &none  &sys_reset  &none   &none
+            &bt BT_SEL 2  &none                         &bt BT_PRV  &kp LG(LS(N4))    &none  &bt BT_NXT                  &trans  &none
         >;
     };
 
