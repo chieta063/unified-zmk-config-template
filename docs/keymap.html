@@ -82,7 +82,7 @@
 <div class="page">
   <h1>双掌 (sosho) キー配列<span class="sub">ZMK ファームウェア verB2</span></h1>
   <div class="meta">
-    44キー分割キーボード（左右各22キー）／ 文字配列: 大西配列 ／ レイヤー 0〜2 は Cornix と同じ配列 ／ エンコーダ 左右各1 ／ ポインティングデバイス: トラックパッド版・トラックボール版
+    44キー分割キーボード（左右各22キー）／ 文字配列: 大西配列 ／ レイヤー 0 は Cornix のレイヤー 3（Windows 用）、レイヤー 1・2 は Cornix のレイヤー 1・2 と同じ配列 ／ エンコーダ 左右各1 ／ ポインティングデバイス: トラックパッド版・トラックボール版
     &nbsp;·&nbsp; 出典: <code>config/sosho.keymap</code>
   </div>
 
@@ -98,7 +98,7 @@
   </div>
 
   <div class="layer-block">
-    <h2>Default レイヤー<span class="note">大西配列 — ローマ字入力向けに最適化された文字配列</span></h2>
+    <h2>Default レイヤー<span class="note">大西配列 — Cornix のレイヤー 3（Windows 用）と同じ配列</span></h2>
     <div class="kb">
       <div class="half">
         <!-- row 0 -->
@@ -111,9 +111,9 @@
         <!-- row 1 -->
         <div class="key small"><div class="main">Tab</div></div>
         <div class="key"><div class="main">E</div></div>
-        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">I</div></div>
-        <div class="key mod small"><div class="pre">Hold: ⌥</div><div class="main">A</div></div>
-        <div class="key mod small"><div class="pre">Hold: ⌘</div><div class="main">O</div></div>
+        <div class="key mod small"><div class="pre">Hold: Win</div><div class="main">I</div></div>
+        <div class="key mod small"><div class="pre">Hold: Alt</div><div class="main">A</div></div>
+        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">O</div></div>
         <div class="key num"><div class="main">-</div></div>
         <!-- row 2 -->
         <div class="key none"><div class="main">—</div></div>
@@ -141,9 +141,9 @@
         <div class="key num"><div class="main">`</div></div>
         <!-- row 1 -->
         <div class="key"><div class="main">K</div></div>
-        <div class="key mod small"><div class="pre">Hold: ⌘</div><div class="main">T</div></div>
-        <div class="key mod small"><div class="pre">Hold: ⌥</div><div class="main">N</div></div>
-        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">S</div></div>
+        <div class="key mod small"><div class="pre">Hold: Ctrl</div><div class="main">T</div></div>
+        <div class="key mod small"><div class="pre">Hold: Alt</div><div class="main">N</div></div>
+        <div class="key mod small"><div class="pre">Hold: Win</div><div class="main">S</div></div>
         <div class="key"><div class="main">H</div></div>
         <div class="key num"><div class="main">\</div></div>
         <!-- row 2 -->
@@ -172,13 +172,13 @@
   <div class="section">
     <h3>Default レイヤーの特殊キー</h3>
     <table>
-      <tr><th>I A O / T N S</th><td>長押しで修飾キー（左は Ctrl・⌥・⌘、右は ⌘・⌥・Ctrl）。反対の手のキーか親指のキーを押したときだけ修飾キーになる（<code>hml</code> / <code>hmr</code>、balanced / 280ms。直前 150ms 以内に打鍵があれば単押し扱い）。同じ手の修飾キー同士は重ねて押せる</td></tr>
+      <tr><th>I A O / T N S</th><td>長押しで修飾キー（左は Win・Alt・Ctrl、右は Ctrl・Alt・Win。Cornix のレイヤー 3 と同じく、Mac 用のレイヤー 0 から Ctrl と Win を入れ替えたもの）。反対の手のキーか親指のキーを押したときだけ修飾キーになる（<code>hml</code> / <code>hmr</code>、balanced / 280ms。直前 150ms 以内に打鍵があれば単押し扱い）。同じ手の修飾キー同士は重ねて押せる</td></tr>
       <tr><th>Space（左右）</th><td>単押しで Space、長押し中は左がレイヤー 1、右がレイヤー 2（<code>&amp;lt</code>）</td></tr>
       <tr><th>BS / Enter</th><td>単押しで BS・Enter、長押しで <strong>Shift</strong>（<code>mtq</code>、balanced / 200ms。<code>quick-tap-ms</code> により、すぐ押し直して押しっぱなしにするとキーリピートが効く）</td></tr>
-      <tr><th>Ctrl+Space</th><td>Cornix の親指外側にあるキーは sosho に無い。<code>I</code> か <code>S</code> を長押ししたまま Space を押す</td></tr>
+      <tr><th>Ctrl+Space</th><td>Cornix の親指外側にあるキーは sosho に無い。<code>O</code> か <code>T</code> を長押ししたまま Space を押す</td></tr>
       <tr><th>L3</th><td>右小指最下段の内側。押している間レイヤー 3（F キー / Bluetooth）</td></tr>
       <tr><th>左クリック / 右クリック</th><td>左小指の最下段。右クリックは長押し（150 ms）でレイヤー 4（スクロール）。トラックパッドが縦横スクロールに変わる</td></tr>
-      <tr><th>Cornix との違い</th><td>sosho は親指が左右 2 個のため、Cornix の親指外側（Ctrl+Space）を置いていない。Cornix の TO(3)（Windows 用への切り替え）とエンコーダの押し込み（マクロ）も無い。クリックの 2 キーは sosho だけのもの</td></tr>
+      <tr><th>Cornix との違い</th><td>sosho は親指が左右 2 個のため、Cornix の親指外側（Ctrl+Space）を置いていない。Cornix の TO(0)（Mac 用への切り替え）とエンコーダの押し込み（マクロ）も無い。クリックの 2 キーは sosho だけのもの</td></tr>
     </table>
   </div>
 </div>
@@ -404,7 +404,7 @@
     <h2>レイヤー 4<span class="note">右クリック（左小指の最下段）長押しで有効 — スクロール</span></h2>
     <p style="margin:0; font-size:8.5pt;">
       押している間、トラックパッドの動きが縦横スクロールに変わる（<code>zip_xy_to_scroll_mapper</code>、感度 1/16）。
-      キーはすべて Default レイヤーを透過するため、⌘（<code>O</code> 長押し）を足したズーム、
+      キーはすべて Default レイヤーを透過するため、Ctrl（<code>O</code> 長押し）を足したズーム、
       Shift（BS 長押し）を足した横スクロールもそのまま使える。
       左小指で押しながら、右手でトラックパッドを操作する。
     </p>

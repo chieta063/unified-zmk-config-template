@@ -82,7 +82,7 @@ keymap {
     default_layer {
         bindings = <
             &kp ESC    &kp Q  &kp L          &kp U          &kp COMMA      &kp DOT      &kp F  &kp W          &kp R          &kp Y           &kp P  &kp GRAVE
-            &kp TAB    &kp E  &hml LCTRL I   &hml LALT A    &hml LGUI O    &kp MINUS    &kp K  &hmr RGUI T    &hmr RALT N    &hmr RCTRL S    &kp H  &kp BSLH
+            &kp TAB    &kp E  &hml LGUI I    &hml LALT A    &hml LCTRL O   &kp MINUS    &kp K  &hmr RCTRL T   &hmr RALT N    &hmr RGUI S   &kp H  &kp BSLH
             &none      &kp Z  &kp X          &kp C          &kp V          &kp SQT      &kp G  &kp D          &kp M          &kp J           &kp B  &kp SLASH
             &mkp LCLK  &lt_mkp 4 RCLK                       &lt 1 SPACE    &mtq LSHFT BSPC    &mtq RSHFT ENTER  &lt 2 SPACE                   &mo 3  &kp SEMI
         >;
